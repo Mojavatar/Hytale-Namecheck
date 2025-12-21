@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Hytale/Fantasy Inspired Palette */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Base Colors - Deep Forest/Night Theme */
+  --background: 220 30% 8%;       /* Very dark blue-grey */
+  --foreground: 150 20% 90%;      /* Off-white with slight green tint */
+  
+  --primary: 150 60% 45%;         /* Emerald Green */
+  --primary-foreground: 220 30% 10%;
+  
+  --secondary: 215 25% 20%;       /* Dark slate for secondary elements */
+  --secondary-foreground: 150 20% 90%;
+  
+  --muted: 215 25% 15%;           /* Subtle dark background */
+  --muted-foreground: 215 20% 65%;
+  
+  --accent: 35 90% 65%;           /* Gold/Amber for OG status */
+  --accent-foreground: 220 30% 10%;
+  
+  --destructive: 0 70% 50%;       /* Red for taken/error */
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 215 25% 20%;
+  --input: 215 25% 15%;
+  --ring: 150 60% 45%;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white;
+    font-family: var(--font-body);
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.05), transparent 25%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-wide font-bold;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 25px rgba(245, 158, 11, 0.6);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+  }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  }
+}
