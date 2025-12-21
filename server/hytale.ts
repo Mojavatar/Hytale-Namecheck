@@ -1,5 +1,4 @@
 // server/hytale.ts
-import fetch from 'node-fetch';
 import { CookieJar } from 'tough-cookie';
 import fetchCookie from 'fetch-cookie';
 import { Ratelimit } from "@upstash/ratelimit";
@@ -7,7 +6,7 @@ import Redis from "ioredis";
 import { createIoRedisAdapter } from "./redis";
 
 const cookieJar = new CookieJar();
-const fetchWithCookies = fetchCookie(fetch as any, cookieJar);
+const fetchWithCookies = fetchCookie(fetch, cookieJar);
 
 const HYTALE_EMAIL = process.env.HYTALE_EMAIL;
 const HYTALE_PASSWORD = process.env.HYTALE_PASSWORD;
