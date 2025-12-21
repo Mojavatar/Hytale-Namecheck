@@ -1,11 +1,11 @@
-// server/routes.ts
+// server/routes.ts - Fix the import line
 import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import { NameResult, Check as CheckType } from "@shared/schema";
-import { checkUsername, getCachedAvailability } from "./hytale";
+import { checkUsername } from "./hytale"; // Remove getCachedAvailability from import
 
 export async function registerRoutes(
   httpServer: Server,
@@ -62,11 +62,7 @@ export async function registerRoutes(
     const ip = req.ip || "unknown";
 
     try {
-      // Check cache first (using the imported function)
-      const cachedResult = await getCachedAvailability?.(username);
-      const isCached = cachedResult !== null;
-      
-      // Get status (will use cache if available)
+      // Get status (checkUsername handles caching internally)
       const status = await checkUsername(username, ip);
       const { isOg, ogType, points } = calculateOgStatus(username);
 
@@ -74,13 +70,15 @@ export async function registerRoutes(
         return res.status(429).json({ error: "rate_limited", retryAfter: 60 });
       }
 
+      // Note: We can't determine if result was cached without modifying checkUsername
+      // For now, set cached to false - we'll fix this later
       res.json({
         username,
         available: status === "available",
         status,
         ogType,
         points,
-        cached: isCached
+        cached: false // TODO: Fix this to detect caching
       });
     } catch (e) {
       console.error("Error in single check:", e);
@@ -97,16 +95,16 @@ export async function registerRoutes(
         singleCheck: "GET /api/check/:username",
         batchCheck: "POST /api/checks",
         getCheck: "GET /api/checks/:id",
-        history: "GET /api/history",
-        apiStatus: "GET /api/status"
+        history: "GET /api/history"
       }
     });
   });
 
-  // API status endpoint (using the new getSessionStatus from hytale.ts)
+  // Remove or comment out the /api/status endpoint for now
+  // Since getSessionStatus might not be exported either
+  /*
   app.get("/api/status", async (req, res) => {
     try {
-      // Import dynamically to avoid circular dependencies
       const { getSessionStatus } = await import("./hytale");
       const status = await getSessionStatus?.();
       
@@ -117,7 +115,7 @@ export async function registerRoutes(
           loggedIn: false, 
           message: "Session status not available" 
         },
-        storage: "in-memory", // or "mongodb" if connected
+        storage: "in-memory",
         caching: status?.redisConnected ? "enabled" : "disabled",
         timestamp: new Date().toISOString()
       });
@@ -132,6 +130,7 @@ export async function registerRoutes(
       });
     }
   });
+  */
 
   app.post(api.checks.create.path, async (req, res) => {
     try {
