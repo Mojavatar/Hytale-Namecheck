@@ -37,8 +37,11 @@ npm install
 Create a `.env` file:
 
 ```env
-PORT=3000
-MONGODB_URI=your_mongo_uri
+HYTALE_EMAIL=
+HYTALE_PASSWORD=
+REDIS_URL=
+MONGODB_URI=
+
 ```
 
 ---
