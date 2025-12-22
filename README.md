@@ -29,7 +29,7 @@ A lightweight **Hytale name checker** built with **TypeScript**, **Express**, an
 ## Setup
 
 ```bash
-git clone https://github.com/yourusername/hytale-name-checker.git
+git clone https://github.com/Melonehdyt/Hytale-Namecheck.git
 cd hytale-name-checker
 npm install
 ```
